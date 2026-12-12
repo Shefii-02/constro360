@@ -14,11 +14,11 @@
 
 # Dependencies
 node_modules/
-vendor/
+/backend/vendor/
 
 # Build output
-dist/
-build/
+/frontend/dist/
+/frontend/build/
 backend/public/build/
 backend/public/hot
 
