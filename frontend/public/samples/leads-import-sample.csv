@@ -1,0 +1,6 @@
+name,phone,email,inquiry_type,status,estimated_value,source,campaign,assigned_to,notes
+Rohan Menon,9847012345,rohan.menon@example.com,residential,new,250000,Website,Diwali Offer 2026,,Interested in 2BHK renovation
+Anita Suresh,9846098765,anita.suresh@example.com,commercial,contacted,850000,Referral,,Priya Nair,Wants site visit next week
+Thomas Jacob,9895512300,,industrial,qualified,1500000,Facebook Ads,Q3 Industrial Push,,Follow up after quotation sent
+Divya Pillai,9744456789,divya.pillai@example.com,renovation,new,,Walk-in,,,No email provided yet
+Sanjay Kumar,9846677889,sanjay.kumar@example.com,residential,proposal_sent,420000,Google Ads,Monsoon Special,Priya Nair,Proposal shared on WhatsApp

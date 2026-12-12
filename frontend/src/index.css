@@ -1,0 +1,81 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0e2a47;
+  --navy-deep: #081a2e;
+  --steel: #6b7686;
+  --steel-light: #a9b2bf;
+  --paper: #f6f5f1;
+  --paper-card: #ffffff;
+  --line: #e1ded4;
+  --amber: #e8a33d;
+  --amber-dark: #c77f1c;
+  --amber-bg: #fdf1df;
+  --green: #3c8067;
+  --green-bg: #e7f1ec;
+  --rust: #c1440e;
+  --rust-bg: #fbe9e1;
+  --ink: #1b2430;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Blueprint dimension-corner accent, reused on cards across every module */
+.blueprint-card {
+  position: relative;
+}
+.blueprint-card::before,
+.blueprint-card::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: var(--steel-light);
+  border-style: solid;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.blueprint-card::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1.5px 0 0 1.5px;
+  border-radius: 2px 0 0 0;
+}
+.blueprint-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1.5px 1.5px 0;
+  border-radius: 0 0 2px 0;
+}
+
+.bg-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(14, 42, 71, 0.045) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+
+/* Printing a document view (e.g. a tax invoice): only `.print-area` is printed. */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; padding: 24px; }
+}

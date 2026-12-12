@@ -1,0 +1,43 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Claude Code local files
+.claude/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+build/
+backend/public/build/
+backend/public/hot
+
+# Laravel runtime
+backend/storage/*.key
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/app/public/*
+backend/bootstrap/cache/*.php
+.phpunit.result.cache
+
+# Logs
+*.log
+npm-debug.log*
+
+# Scratch / old test copies
+tessst/
+
+# Keep Laravel placeholder files
+!.gitignore

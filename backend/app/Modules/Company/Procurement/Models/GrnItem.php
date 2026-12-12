@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Company\Procurement\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class GrnItem extends Model
+{
+    protected $fillable = ['grn_id', 'po_item_id', 'received_qty', 'accepted_qty', 'rejected_qty'];
+
+    protected $casts = [
+        'received_qty' => 'decimal:3',
+        'accepted_qty' => 'decimal:3',
+        'rejected_qty' => 'decimal:3',
+    ];
+
+    public function poItem(): BelongsTo
+    {
+        return $this->belongsTo(PoItem::class, 'po_item_id');
+    }
+}
