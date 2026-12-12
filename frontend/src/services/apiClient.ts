@@ -11,7 +11,7 @@ import {
 const apiClient = axios.create({
   baseURL:
     import.meta.env.VITE_API_BASE_URL ||
-    'https://api.constro-360.in/api/company',
+    'https://constro360-api.univexa.in/api/company',
 
   headers: {
     'Content-Type': 'application/json',
