@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 // ----------------------------------------------------------------
@@ -83,7 +84,7 @@ export interface PaginatedResponse<T> {
 export const siteVisitApi = createApi({
   reducerPath: 'siteVisitApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/crm/site-visits',
+    baseUrl: `${API_BASE_URL}/crm/site-visits`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

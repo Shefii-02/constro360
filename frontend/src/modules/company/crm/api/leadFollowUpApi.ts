@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 // ----------------------------------------------------------------
@@ -64,7 +65,7 @@ export interface PaginatedResponse<T> {
 export const leadFollowUpApi = createApi({
   reducerPath: 'leadFollowUpApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/crm/lead-follow-ups',
+    baseUrl: `${API_BASE_URL}/crm/lead-follow-ups`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

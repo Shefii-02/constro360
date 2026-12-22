@@ -40,8 +40,8 @@ export function LoginPage(): JSX.Element {
   const dispatch = useDispatch()
   const navigate = useNavigate()
 
-  const [email, setEmail] = useState('admin@demo.test')
-  const [password, setPassword] = useState('password')
+  const [email, setEmail] = useState()
+  const [password, setPassword] = useState()
 
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)

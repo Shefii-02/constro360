@@ -1,10 +1,11 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { ProjectProgress, BudgetVsActual, ResourceUtilization, TurnoverRow, ReorderAlertRow, SlowMovingRow } from '../types/analytics.types';
 
 export const analyticsApi = createApi({
   reducerPath: 'analyticsApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/analytics/projects',
+    baseUrl: `${API_BASE_URL}/analytics/projects`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 // ----------------------------------------------------------------
@@ -40,7 +41,7 @@ export const vendorCategoryApi = createApi({
   reducerPath: 'vendorCategoryApi',
 
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/vendors/vendor-categories',
+    baseUrl: `${API_BASE_URL}/vendors/vendor-categories`,
 
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');

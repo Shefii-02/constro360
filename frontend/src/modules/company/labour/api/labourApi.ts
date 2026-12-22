@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type {
   Labourer,
@@ -12,7 +13,7 @@ import type {
 export const labourApi = createApi({
   reducerPath: 'labourApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/labour',
+    baseUrl: `${API_BASE_URL}/labour`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

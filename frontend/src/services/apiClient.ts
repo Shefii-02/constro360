@@ -3,15 +3,15 @@ import axios, {
 } from 'axios'
 
 
+import { API_BASE_URL } from './apiBase'
+
 import {
   getToken,
   clearAllTokens,
 } from '../utilils/storage'
 
 const apiClient = axios.create({
-  baseURL:
-    import.meta.env.VITE_API_BASE_URL ||
-    'https://constro360-api.univexa.in/api/company',
+  baseURL: API_BASE_URL,
 
   headers: {
     'Content-Type': 'application/json',

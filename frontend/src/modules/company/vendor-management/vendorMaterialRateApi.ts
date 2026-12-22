@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 // ----------------------------------------------------------------
@@ -86,7 +87,7 @@ export interface PaginatedResponse<T> {
 export const vendorMaterialRateApi = createApi({
   reducerPath: 'vendorMaterialRateApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/vendors/vendor-material-rates',
+    baseUrl: `${API_BASE_URL}/vendors/vendor-material-rates`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

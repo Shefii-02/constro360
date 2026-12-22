@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 // ----------------------------------------------------------------
@@ -55,7 +56,7 @@ export interface PaginatedResponse<T> {
 export const boqItemMasterApi = createApi({
   reducerPath: 'boqItemMasterApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/estimation/boq-item-masters',
+    baseUrl: `${API_BASE_URL}/estimation/boq-item-masters`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

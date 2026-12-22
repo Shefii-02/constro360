@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { ContractDetail, ContractRow, ContractSummary, DmsDashboard, DmsMeta, DocDetail, DocRow, Folder, Paged, ReviewRow } from '../types/dms.types';
 
@@ -6,7 +7,7 @@ const clean = (p: object | void) => Object.fromEntries(Object.entries(p ?? {}).f
 export const dmsApi = createApi({
   reducerPath: 'dmsApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/dms',
+    baseUrl: `${API_BASE_URL}/dms`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

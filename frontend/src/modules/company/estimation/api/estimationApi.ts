@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery, type BaseQueryFn, type FetchArgs, type FetchBaseQueryError } from '@reduxjs/toolkit/query/react';
 import type {
   Boq,
@@ -30,7 +31,7 @@ export interface EstimationDashboardResponse {
 }
 
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: '',
+  baseUrl: API_BASE_URL,
   prepareHeaders: (headers) => {
     headers.set('Accept', 'application/json');
     const token = localStorage.getItem('auth_token');
@@ -39,10 +40,18 @@ const rawBaseQuery = fetchBaseQuery({
   },
 });
 
-/** Relative URLs go to /api/company/estimation; absolute '/api/...' URLs are used as given. */
+/** Resolve estimation and shared company endpoints against the configured API host. */
 const baseQuery: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> = (args, api, extra) => {
   const req: FetchArgs = typeof args === 'string' ? { url: args } : { ...args };
-  if (!req.url.startsWith('/api/')) req.url = `/api/company/estimation${req.url.startsWith('/') ? '' : '/'}${req.url}`;
+  if (!req.url.startsWith('http')) {
+    if (req.url.startsWith('/api/company/')) {
+      req.url = `${API_BASE_URL}${req.url.slice('/api/company'.length)}`;
+    } else if (req.url.startsWith('/api/')) {
+      req.url = `${new URL(API_BASE_URL).origin}${req.url}`;
+    } else {
+      req.url = `${API_BASE_URL}/estimation${req.url.startsWith('/') ? '' : '/'}${req.url}`;
+    }
+  }
   return rawBaseQuery(req, api, extra);
 };
 

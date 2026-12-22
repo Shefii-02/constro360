@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { GrnDetail, ProcurementAnalytics, MaterialRequestRow, RequisitionRow, GrnRow, PurchaseOrder, CreatePoPayload, PoStatus, CreateGrnPayload, PaginatedResponse } from '../types/procurement.types';
 
@@ -6,7 +7,7 @@ const clean = (p: object | void) => Object.fromEntries(Object.entries(p ?? {}).f
 export const procurementApi = createApi({
   reducerPath: 'procurementApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/procurement',
+    baseUrl: `${API_BASE_URL}/procurement`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

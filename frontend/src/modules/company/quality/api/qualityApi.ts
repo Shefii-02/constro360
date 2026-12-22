@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type {
   InspectionDetail, InspectionRow, NcrDetail, NcrRow, Paged, QualityDashboard, QualityMeta, QualityReport, Template, TemplateItem, InspectionType, NcrCategory, Severity,
@@ -8,7 +9,7 @@ const clean = (p: object | void) => Object.fromEntries(Object.entries(p ?? {}).f
 export const qualityApi = createApi({
   reducerPath: 'qualityApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/quality',
+    baseUrl: `${API_BASE_URL}/quality`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

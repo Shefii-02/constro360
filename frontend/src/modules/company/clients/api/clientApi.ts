@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type {
   ClientAddress, ClientAddressPayload, ClientCommunication, ClientDocument, ClientOverview, CommunicationPayload,
@@ -14,7 +15,7 @@ import type {
 export const clientApi = createApi({
   reducerPath: 'clientApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/crm',
+    baseUrl: `${API_BASE_URL}/crm`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

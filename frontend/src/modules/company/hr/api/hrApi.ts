@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type {
   BoardResponse, Candidate, Employee, EmployeeDetail, HrDashboard, JobOpening, LeaveBalance, LeaveRequest,
@@ -10,7 +11,7 @@ export type LookupKind = 'departments' | 'designations' | 'shifts' | 'leave-type
 export const hrApi = createApi({
   reducerPath: 'hrApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/hr',
+    baseUrl: `${API_BASE_URL}/hr`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

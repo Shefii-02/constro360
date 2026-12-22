@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type {
   Proposal,
@@ -11,7 +12,7 @@ import type {
 export const proposalApi = createApi({
   reducerPath: 'proposalApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/proposals',
+    baseUrl: `${API_BASE_URL}/proposals`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

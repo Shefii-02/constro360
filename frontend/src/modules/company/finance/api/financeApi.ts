@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type {
   BudgetLine, BudgetSummary, CashFlow, CostCenter, CreateExpensePayload, CreateTaxInvoicePayload, Expense,
@@ -11,7 +12,7 @@ type Period = { project_id?: number; from?: string; to?: string } | void;
 export const financeApi = createApi({
   reducerPath: 'financeApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/finance',
+    baseUrl: `${API_BASE_URL}/finance`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

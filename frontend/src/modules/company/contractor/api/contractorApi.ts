@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { LedgerResponse, WorkOrderRow, RunningBillRow, Contractor, CreateContractorPayload, WorkOrder, CreateWorkOrderPayload, RunningBill, PaginatedResponse } from '../types/contractor.types';
 
@@ -6,7 +7,7 @@ const clean = (p: object | void) => Object.fromEntries(Object.entries(p ?? {}).f
 export const contractorApi = createApi({
   reducerPath: 'contractorApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/contractors',
+    baseUrl: `${API_BASE_URL}/contractors`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

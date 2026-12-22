@@ -1,10 +1,11 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { ExecutiveOverview, HomeDashboard, CeoSummary, CfoSummary, OperationsSummary, AiAlert } from '../types/executive-bi.types';
 
 export const executiveBiApi = createApi({
   reducerPath: 'executiveBiApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/executive-bi',
+    baseUrl: `${API_BASE_URL}/executive-bi`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

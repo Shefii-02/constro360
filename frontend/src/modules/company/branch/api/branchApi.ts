@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { Assignable, Branch, BranchDetail, Entity, GroupDashboard, Pnl, Profitability, Trend } from '../types/branch.types';
 
@@ -7,7 +8,7 @@ type Range = { from?: string; to?: string } | void;
 export const branchApi = createApi({
   reducerPath: 'branchApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/branches',
+    baseUrl: `${API_BASE_URL}/branches`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 // ----------------------------------------------------------------
@@ -39,7 +40,7 @@ export interface PaginatedResponse<T> {
 export const vendorScorecardApi = createApi({
   reducerPath: 'vendorScorecardApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/vendors/vendor-scorecards',
+    baseUrl: `${API_BASE_URL}/vendors/vendor-scorecards`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { Dpr, DprPayload, DprPrefill, SiteMediaPayload, SyncQueueItem } from '../types/mobile.types';
 
@@ -9,7 +10,7 @@ interface Paginated<T> {
 export const mobileApi = createApi({
   reducerPath: 'mobileApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/mobile',
+    baseUrl: `${API_BASE_URL}/mobile`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

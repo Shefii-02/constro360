@@ -1,10 +1,11 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { AuditLogEntry, Integration, ConnectIntegrationPayload, PaginatedResponse } from '../types/platform.types';
 
 export const platformApi = createApi({
   reducerPath: 'platformApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/platform',
+    baseUrl: `${API_BASE_URL}/platform`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);

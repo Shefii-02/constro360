@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../../../services/apiBase';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type {
   ApprovalDashboard, ApprovalDetail, ApprovalMeta, ApprovalRow, Candidate, Delegation, RefType, ResolvedWorkflow, Workflow, WorkflowPayload,
@@ -8,7 +9,7 @@ const clean = (p: object | void) => Object.fromEntries(Object.entries(p ?? {}).f
 export const approvalApi = createApi({
   reducerPath: 'approvalApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/company/approval-workflows',
+    baseUrl: `${API_BASE_URL}/approval-workflows`,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('auth_token');
       if (token) headers.set('Authorization', `Bearer ${token}`);
